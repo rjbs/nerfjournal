@@ -26,6 +26,11 @@ theme:
   logo: assets/images/icon.png
   favicon: assets/images/favicon.png
   palette:
+    - media: "(prefers-color-scheme)"
+      primary: deep purple
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: deep purple
@@ -37,7 +42,7 @@ theme:
       primary: deep purple
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
 
 # A new unit must be added here, or it is built but appears in no menu.  So
 # must a new top-level declaration in NerfCore, and prepare fails until it is.
