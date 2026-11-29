@@ -1,5 +1,13 @@
 # NerfJournal
 
+## Writing
+
+Everything written for NerfJournal's site, NerfCore's doc comments
+included, follows imprint's style guide, which every Semiotic Systems site
+shares:
+
+@../semiotic-imprint/STYLE.md
+
 ## NerfLearning
 
 The learning curriculum in `doc/web/docs/learning/` is a sub-project called
@@ -18,14 +26,10 @@ The site's manual is written from NerfCore's doc comments by DocC and
 are not committed.  A new public top-level declaration in NerfCore must be
 added to the Manual section of the `nav`, or `prepare` fails.
 
-A comment on a public declaration in NerfCore is a `///` doc comment, with no
-`-- claude` signature, and names another declaration in the module as a DocC
-link, like ``` ``CivilDate`` ``` or ``` ``TodoEnding/day`` ```.  DocC's warnings
-are errors in `prepare`, so a link that doesn't resolve fails the build.
-
-The Markdown is Python-Markdown's, which is stricter than most: a list needs a
-blank line before it, and a second paragraph or a code block inside a list
-item must be indented four spaces.
+A comment on a public declaration in NerfCore is a `///` doc comment, and
+names another declaration in the module as a DocC link, like
+``` ``CivilDate`` ``` or ``` ``TodoEnding/day`` ```.  DocC's warnings are
+errors in `prepare`, so a link that doesn't resolve fails the build.
 
 When writing unit content:
 
@@ -34,7 +38,3 @@ When writing unit content:
 - When mentioning a Swift standard library type, protocol, or language feature
   for the first time, link to its official documentation on
   `developer.apple.com` if a stable URL exists.
-- Headings are in sentence case, as are titles and menu entries.  A proper
-  noun keeps its capital, and the word after a colon does not get one.
-- American spelling ("color", "canceled"), and the serial comma: "Snap,
-  Crackle, and Pop".
