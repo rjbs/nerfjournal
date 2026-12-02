@@ -18,6 +18,16 @@ rev=$(git rev-parse HEAD)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+# docc writes its diagnostics to stdout, and when it has none, it writes two
+# empty lines there anyway.  This runs it with its output held, and prints
+# that only if it is more than empty lines, which the command substitution
+# drops from its end.
+docc_convert () {
+  if out=$(xcrun docc convert "$@"); then status=0; else status=$?; fi
+  if [ -n "$out" ]; then printf '%s\n' "$out"; fi
+  return $status
+}
+
 graphs=$(
   cd NerfCore &&
   swift package dump-symbol-graph \
@@ -30,7 +40,7 @@ if [ -z "$graphs" ]; then
   exit 1
 fi
 
-xcrun docc convert \
+docc_convert \
   --additional-symbol-graph-dir "$graphs" \
   --fallback-display-name NerfCore \
   --fallback-bundle-identifier systems.semiotic.nerfcore \
