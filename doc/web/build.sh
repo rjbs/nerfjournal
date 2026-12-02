@@ -5,6 +5,6 @@
 #   doc/web/build.sh          # builds into doc/web/site/
 #   doc/web/build.sh serve    # serves at http://localhost:8000 with reload
 #
-# The manual is written by prepare, which needs Xcode, and Jinx checked out
-# beside this repository.
+# The API reference is written by prepare, which needs Xcode, and Jinx
+# checked out beside this repository.
 exec "$(dirname "$0")/../../../semiotic-imprint/bin/build-site" "$(dirname "$0")" "$@"

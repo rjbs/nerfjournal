@@ -8,7 +8,7 @@ on:
     paths:
       - 'doc/web/**'
       - 'NerfCore/**'
-      - 'bin/docc-manual'
+      - 'bin/docc-reference'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -25,8 +25,8 @@ jobs:
   site:
     uses: rjbs/semiotic-imprint/.github/workflows/site.yml@main
     with:
-      # The manual is made by building NerfCore, which builds only on macOS,
-      # and with an SDK new enough for its platform requirement.
+      # The API reference is made by building NerfCore, which builds only on
+      # macOS, and with an SDK new enough for its platform requirement.
       runs-on: xcode-27
       # NerfCore finds Jinx at ../../Jinx, so the two are checked out side by
       # side, as they are on the machines where NerfJournal is worked on.

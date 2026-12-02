@@ -21,10 +21,11 @@ come from imprint, in `../semiotic-imprint`, which every Semiotic Systems
 site shares; its README says what a site may and may not set itself.  A
 change to how the sites look or are built belongs there, not here.
 
-The site's manual is written from NerfCore's doc comments by DocC and
-`bin/docc-manual`, which `doc/web/prepare` runs before every build.  Its pages
-are not committed.  A new public top-level declaration in NerfCore must be
-added to the Manual section of the `nav`, or `prepare` fails.
+The site's API reference is written from NerfCore's doc comments by DocC
+and `bin/docc-reference`, which `doc/web/prepare` runs before every build.
+Its pages are not committed.  A new public top-level declaration in NerfCore
+must be added to the API reference section of the `nav`, or `prepare`
+fails.
 
 A comment on a public declaration in NerfCore is a `///` doc comment, and
 names another declaration in the module as a DocC link, like

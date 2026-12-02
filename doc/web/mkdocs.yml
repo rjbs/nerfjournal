@@ -6,8 +6,8 @@ INHERIT: ../../../semiotic-imprint/config/sectioned.yml
 
 site_name: NerfJournal
 site_description: >-
-  NerfJournal, a macOS bullet journal kept on a JMAP server: the reference
-  manual for its NerfCore library, and NerfLearning, a Swift and SwiftUI
+  NerfJournal, a macOS bullet journal kept on a JMAP server: the API
+  reference for its NerfCore library, and NerfLearning, a Swift and SwiftUI
   curriculum that uses it as the working example.
 
 # The 404 page can be served at any depth, so it alone needs the site's path
@@ -48,35 +48,35 @@ theme:
 # must a new top-level declaration in NerfCore, and prepare fails until it is.
 nav:
   - Home: index.md
-  - Manual:
-    - manual/index.md
-    - BundleTodo: manual/BundleTodo.md
-    - Category: manual/Category.md
-    - CategoryColor: manual/CategoryColor.md
-    - CategoryWriter: manual/CategoryWriter.md
-    - CivilDate: manual/CivilDate.md
-    - DatabaseExport: manual/DatabaseExport.md
-    - DateParser: manual/DateParser.md
-    - ExportedTodo: manual/ExportedTodo.md
-    - ExportGroup: manual/ExportGroup.md
-    - ExportGroupMember: manual/ExportGroupMember.md
-    - groupedByCategory: manual/groupedByCategory.md
-    - ImportReport: manual/ImportReport.md
-    - JournalPage: manual/JournalPage.md
-    - JournalSync: manual/JournalSync.md
-    - JournalSyncError: manual/JournalSyncError.md
-    - Moment: manual/Moment.md
-    - NerfSchema: manual/NerfSchema.md
-    - Swift extensions: manual/Swift.md
-    - SyncedTodo: manual/SyncedTodo.md
-    - SyncSettings: manual/SyncSettings.md
-    - TaskBundle: manual/TaskBundle.md
-    - TaskCodec: manual/TaskCodec.md
-    - TaskListIndex: manual/TaskListIndex.md
-    - TaskReader: manual/TaskReader.md
-    - TaskWriter: manual/TaskWriter.md
-    - Todo: manual/Todo.md
-    - TodoEnding: manual/TodoEnding.md
+  - API reference:
+    - reference/index.md
+    - BundleTodo: reference/BundleTodo.md
+    - Category: reference/Category.md
+    - CategoryColor: reference/CategoryColor.md
+    - CategoryWriter: reference/CategoryWriter.md
+    - CivilDate: reference/CivilDate.md
+    - DatabaseExport: reference/DatabaseExport.md
+    - DateParser: reference/DateParser.md
+    - ExportedTodo: reference/ExportedTodo.md
+    - ExportGroup: reference/ExportGroup.md
+    - ExportGroupMember: reference/ExportGroupMember.md
+    - groupedByCategory: reference/groupedByCategory.md
+    - ImportReport: reference/ImportReport.md
+    - JournalPage: reference/JournalPage.md
+    - JournalSync: reference/JournalSync.md
+    - JournalSyncError: reference/JournalSyncError.md
+    - Moment: reference/Moment.md
+    - NerfSchema: reference/NerfSchema.md
+    - Swift extensions: reference/Swift.md
+    - SyncedTodo: reference/SyncedTodo.md
+    - SyncSettings: reference/SyncSettings.md
+    - TaskBundle: reference/TaskBundle.md
+    - TaskCodec: reference/TaskCodec.md
+    - TaskListIndex: reference/TaskListIndex.md
+    - TaskReader: reference/TaskReader.md
+    - TaskWriter: reference/TaskWriter.md
+    - Todo: reference/Todo.md
+    - TodoEnding: reference/TodoEnding.md
   - NerfLearning:
     - learning/index.md
     - 1. Swift as a language: learning/unit-01-swift-language.md

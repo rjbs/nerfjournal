@@ -6,11 +6,11 @@ no warnings 'experimental::signatures';
 
 =head1 NAME
 
-docc-manual - turn DocC's Markdown output into a manual for a Zensical site
+docc-reference - turn DocC's Markdown output into an API reference for Zensical
 
 =head1 SYNOPSIS
 
-  docc-manual --docc DIR --out DIR [--intro TEXT]
+  docc-reference --docc DIR --out DIR [--intro TEXT]
 
 =head1 DESCRIPTION
 
@@ -57,8 +57,8 @@ my %node = load_nodes("$docc/data/documentation");
 my ($module) = grep { ($_->{json}{metadata}{symbolKind} // '') eq 'module' } values %node;
 die "no module found under $docc\n" unless $module;
 
-# Every symbol's place in the manual, as [ page, anchor ], where a page's own
-# anchor is undef.  Links are resolved by looking things up here.
+# Every symbol's place in the reference, as [ page, anchor ], where a
+# page's own anchor is undef.  Links are resolved by looking things up here.
 my %place;
 my @pages;
 for my $section (topic_sections($module)) {
@@ -283,7 +283,7 @@ sub render_index () {
 
     # The class lets the site keep the names in the first column from
     # wrapping, which they otherwise do mid-word, squeezed by the summaries.
-    $text .= qq{<div class="manual-index" markdown>\n\n};
+    $text .= qq{<div class="reference-index" markdown>\n\n};
     $text .= "| Name | |\n|---|---|\n";
     for my $id ($section->{identifiers}->@*) {
       my $page = page_name($node{$id});
