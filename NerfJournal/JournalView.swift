@@ -688,10 +688,23 @@ struct TodoRow: View {
     @State private var showingInvalidURLAlert = false
     @State private var showingAdjustEndingTime = false
     @State private var pendingEndingTime: Date = .now
-    @State private var todoToSendToFuture: Todo? = nil
+    @State private var futureSend: FutureSend? = nil
     @State private var sendToFutureDate: Date = Calendar.current.startOfDay(
         for: Calendar.current.date(byAdding: .day, value: 1, to: Date())!
     )
+
+    // The todos that the "Send to future" sheet will send, captured when the
+    // menu item is chosen so that a later change of selection can't alter them.
+    private struct FutureSend: Identifiable {
+        let id = UUID()
+        let todos: [Todo]
+
+        var heading: String {
+            todos.count == 1
+                ? "Send \u{201c}\(todos[0].title)\u{201d} to\u{2026}"
+                : "Send \(todos.count) tasks to\u{2026}"
+        }
+    }
 
     // The display state of this todo relative to the page it is shown on.
     private enum RowState {
@@ -704,7 +717,7 @@ struct TodoRow: View {
 
     private var anyModalPresented: Bool {
         showingSetURLAlert || showingInvalidURLAlert
-            || showingAdjustEndingTime || todoToSendToFuture != nil
+            || showingAdjustEndingTime || futureSend != nil
     }
 
     private var rowState: RowState {
@@ -822,6 +835,14 @@ struct TodoRow: View {
                     }
                 }
 
+                // An ended todo has nothing left to send, so a mixed selection
+                // sends only its pending todos.
+                let pendingTodos = affectedTodos.filter(\.isPending)
+                if !pendingTodos.isEmpty {
+                    Divider()
+                    sendButtons(for: pendingTodos)
+                }
+
                 Divider()
 
                 Button("Delete", role: .destructive) {
@@ -876,18 +897,7 @@ struct TodoRow: View {
 
                 if todo.isPending {
                     Divider()
-                    Button("Send to tomorrow") {
-                        let tomorrow = Calendar.current.startOfDay(
-                            for: Calendar.current.date(byAdding: .day, value: 1, to: Date())!
-                        )
-                        Task { try? await store.sendToDate(affectedTodos, date: tomorrow, undoManager: undoManager) }
-                    }
-                    Button("Send to future\u{2026}") {
-                        todoToSendToFuture = todo
-                        sendToFutureDate = Calendar.current.startOfDay(
-                            for: Calendar.current.date(byAdding: .day, value: 1, to: Date())!
-                        )
-                    }
+                    sendButtons(for: [todo])
                 }
 
                 Divider()
@@ -933,9 +943,9 @@ struct TodoRow: View {
             .padding()
             .frame(width: 220)
         }
-        .sheet(item: $todoToSendToFuture) { futureTodo in
+        .sheet(item: $futureSend) { send in
             VStack(spacing: 16) {
-                Text("Send \u{201c}\(futureTodo.title)\u{201d} to\u{2026}")
+                Text(send.heading)
                     .font(.headline)
                 DatePicker(
                     "Date",
@@ -948,10 +958,10 @@ struct TodoRow: View {
                 .datePickerStyle(.graphical)
                 .labelsHidden()
                 HStack {
-                    Button("Cancel") { todoToSendToFuture = nil }
+                    Button("Cancel") { futureSend = nil }
                     Button("Send") {
-                        Task { try? await store.sendToDate([futureTodo], date: sendToFutureDate, undoManager: undoManager) }
-                        todoToSendToFuture = nil
+                        Task { try? await store.sendToDate(send.todos, date: sendToFutureDate, undoManager: undoManager) }
+                        futureSend = nil
                     }
                     .keyboardShortcut(.defaultAction)
                 }
@@ -961,6 +971,24 @@ struct TodoRow: View {
         }
         .onChange(of: anyModalPresented) { _, presented in
             modalPresented?.wrappedValue = presented
+        }
+    }
+
+    // The context menu items that move todos off of today's page, shared by the
+    // single and multiple selection menus.
+    @ViewBuilder
+    private func sendButtons(for todos: [Todo]) -> some View {
+        Button("Send to tomorrow") {
+            let tomorrow = Calendar.current.startOfDay(
+                for: Calendar.current.date(byAdding: .day, value: 1, to: Date())!
+            )
+            Task { try? await store.sendToDate(todos, date: tomorrow, undoManager: undoManager) }
+        }
+        Button("Send to future\u{2026}") {
+            futureSend = FutureSend(todos: todos)
+            sendToFutureDate = Calendar.current.startOfDay(
+                for: Calendar.current.date(byAdding: .day, value: 1, to: Date())!
+            )
         }
     }
 
